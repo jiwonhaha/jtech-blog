@@ -20,7 +20,7 @@ In this post, I review **The Flexibility Trap: Rethinking the Value of Arbitrary
 
 Diffusion Language Models (dLLMs) are usually sold on one headline feature: unlike autoregressive (AR) models that must generate strictly left-to-right, a dLLM can fill in tokens in **any order** it likes. The community has treated this order flexibility as a free lunch, useful for infilling, planning, and constraint-satisfaction puzzles like Sudoku.
 
-**The Flexibility Trap** makes a provocative, counterintuitive claim: for general reasoning tasks like math and coding, arbitrary order is not a feature but a **trap**. Models exploit the freedom to dodge the hard, high-uncertainty tokens that actually matter for reasoning, which prematurely collapses the diversity of solutions they can reach. The authors then show that the fix is almost embarrassingly simple, a minimalist RL recipe they call **JustGRPO**.
+This paper argues the opposite for general reasoning tasks like math and coding: there, arbitrary order is not a feature but a liability. Models use the freedom to dodge the hard, high-uncertainty tokens that actually matter for reasoning, which prematurely collapses the diversity of solutions they can reach. The fix the authors propose is deliberately minimal — a plain RL recipe they call JustGRPO.
 
 ---
 
@@ -136,10 +136,10 @@ JustGRPO was evaluated on **LLaDA-Instruct** across math (GSM8K, MATH-500) and c
 
 ## Takeaways
 
-The Flexibility Trap is a rare "measure first, fix second" paper, and its lesson generalizes beyond dLLMs.
+What makes the paper effective is that the diagnosis comes before the fix, and the lesson isn't specific to dLLMs.
 
 * **Flexibility is not free.** A capability that looks strictly additive (decode in any order) can be actively harmful if the model uses it to avoid difficulty rather than resolve it. For reasoning, confronting uncertainty head-on is the point.
 * **Align the training signal, not the architecture.** The authors do not redesign the model or invent a new objective, they just remove a degree of freedom during learning so that credit assignment becomes honest. The bidirectional dLLM is fully intact at inference.
 * **A caveat worth keeping.** The paper is careful: arbitrary order still genuinely helps constraint-satisfaction tasks like Sudoku. The claim is scoped to open-ended reasoning, where solution coverage, not infilling, is the bottleneck.
 
-For anyone building reasoning-capable diffusion LLMs, the takeaway is blunt: **use order flexibility where it helps, but train left-to-right where it matters.**
+The practical rule for building reasoning-capable diffusion LLMs: use order flexibility for infilling and constraint tasks, but train left-to-right when the goal is reasoning.

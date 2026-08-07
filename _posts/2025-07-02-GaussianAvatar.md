@@ -52,7 +52,7 @@ GaussianAvatars address these limitations by introducing:
 
 GaussianAvatars extend 3D Gaussian Splatting by **rigging each Gaussian to a triangle** in the FLAME mesh. Unlike NeRFs or earlier splatting methods where Gaussians are fixed in world space, here each Gaussian lives in the **local coordinate system** of a triangle and moves as the triangle deforms over time (due to pose or expression changes).
 
-#### 🧱 Local Frame Construction
+#### Local Frame Construction
 
 Each triangle defines a **local coordinate system**:
 - Let the triangle vertices be $$ \{v_1, v_2, v_3\} $$
@@ -64,7 +64,7 @@ Each triangle defines a **local coordinate system**:
 
 - The **triangle scale** $$ k $$ is computed from the average edge length and its perpendicular, capturing the local size.
 
-#### 🧩 Gaussian Parameters in Local Space
+#### Gaussian Parameters in Local Space
 
 Each Gaussian is defined in triangle-local space with:
 - Local position $$ \mu $$
@@ -106,7 +106,7 @@ This function is parameterized using **low-dimensional view-dependent appearance
 
 ---
 
-### 🧬 Binding Inheritance (Adaptive Density Control)
+### Binding Inheritance (Adaptive Density Control)
 
 The initial rig attaches **one Gaussian per triangle**, but this is insufficient to represent fine details like hair strands or creases. GaussianAvatars adopt **adaptive density control** from [3DGS], enhanced by a novel **binding inheritance** strategy:
 
@@ -133,7 +133,7 @@ GaussianAvatars build on 3D Gaussian Splatting (3DGS) by integrating a **FLAME-b
 
 ---
 
-#### 📦 Overall Loss Function
+#### Overall Loss Function
 
 The full loss used during training is:
 
@@ -148,7 +148,7 @@ Where:
 
 ---
 
-#### 🎨 RGB Reconstruction Loss
+#### RGB Reconstruction Loss
 
 The RGB loss blends pixel-wise L1 and a structural dissimilarity (D-SSIM) term:
 
@@ -160,7 +160,7 @@ Where $$ \lambda = 0.2 $$. This combination captures both pixel-level accuracy a
 
 ---
 
-#### 📍 Position Loss
+#### Position Loss
 
 To ensure Gaussians remain near their parent triangle in the FLAME mesh, the position loss applies a soft constraint:
 
@@ -176,7 +176,7 @@ This avoids wild spatial drift when Gaussians are animated.
 
 ---
 
-#### 📏 Scaling Loss
+#### Scaling Loss
 
 Large Gaussians can introduce visual jitter when their associated triangles rotate slightly. To address this, a scale-based penalty is added:
 
@@ -192,7 +192,7 @@ This prevents excessive jitter and improves runtime performance by limiting the 
 
 ---
 
-#### 🛠 Optimization Details
+#### Optimization Details
 
 - Optimizer: **Adam**
 - Learning rate:
@@ -213,7 +213,7 @@ These new regularization terms and adaptive training behaviors are crucial to ma
 
 GaussianAvatars preserve the rasterization and splatting pipeline from 3DGS, but extend it to support **expression-dependent Gaussian deformation**.
 
-#### 🧠 Deformation-aware Splatting
+#### Deformation-aware Splatting
 
 The projection of each deformed Gaussian becomes:
 
